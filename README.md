@@ -6,25 +6,35 @@
 
 <img src="docs/wechat-support.png" alt="微信打赏码" width="220">
 
-Windows 版 Edge 扩展。保留粉笔原始页面，在试卷解析页提供按题型分组的题号、可选的整体复盘、批量分析以及原题内 AI 解答和追问。
+支持 Windows 与 macOS（Edge / Chrome）。保留粉笔原始页面，在试卷解析页提供按题型分组的题号、可选的整体复盘、批量分析以及原题内 AI 解答和追问。
 
 ## 安装
+
+### Windows（Edge）
 
 1. 将整个文件夹放在固定位置，双击 `Setup.cmd`，编译并注册独立的 Windows 本机助手。移动文件夹后请重新运行。
 2. 打开 `edge://extensions/`，停用其他版本的粉笔精读，启用开发人员模式，选择“加载解压缩的扩展”，选中 `extension` 文件夹。
 3. 点击扩展图标进入「我的笔记」，点击右上角「插件设置」，填写自己的 API 地址、模型 ID 和密钥，保存并使用。默认并发 3 题，可在设置中修改为 1 至 10 题。
 4. 刷新粉笔试卷解析页。卸载前可在模型设置中清除各接口配置，再移除扩展并运行 `Unregister.cmd`。
 
+### macOS（Chrome / Edge）
+
+1. 将整个文件夹放在固定位置。首次使用需安装 Xcode Command Line Tools；若尚未安装，在终端运行 `xcode-select --install`。
+2. 双击 `Setup-macos.command`（若双击无法运行，可在终端进入目录后执行 `bash Setup-macos.command`）。脚本会用 `swiftc` 编译 `Study-macos.swift` 生成本机助手 `Study-macos`，并自动注册到已安装的 Chrome / Edge / Chromium / Brave。出现 `Ready.` 即完成；移动文件夹后请重新运行。
+3. 在 Chrome 打开 `chrome://extensions/`（Edge 打开 `edge://extensions/`），停用其他版本的粉笔精读，启用开发人员模式，选择“加载已解压缩的扩展”，选中 `extension` 文件夹。
+4. 点击扩展图标进入「我的笔记」，点击右上角「插件设置」，填写自己的 API 地址、模型 ID 和密钥，保存并使用。默认并发 3 题，可在设置中修改为 1 至 10 题。
+5. 刷新粉笔试卷解析页。卸载前可在模型设置中清除各接口配置，再移除扩展并运行 `Unregister-macos.command`。
+
 ## 更新
 
-**保留原安装文件夹和 Edge 中的扩展，直接覆盖更新即可。** 更新前请等正在进行的分析完成，保存笔记和追问草稿。建议先将 `notes` 复制到安装目录之外备份。
+**保留原安装文件夹和浏览器中的扩展，直接覆盖更新即可。** 更新前请等正在进行的分析完成，保存笔记和追问草稿。建议先将 `notes` 复制到安装目录之外备份。
 
 1. 在 GitHub 项目首页点击 **Code → Download ZIP**，将压缩包解压到临时位置。
-2. 打开解压后的 `fenbi-ai-main` 文件夹，找到 `Setup.cmd` 和 `extension`。将这一层的全部文件和文件夹复制到原安装目录，提示重名时选择「替换目标中的文件」。
-3. 在**原安装目录**双击 `Setup.cmd`，看到 `Ready` 后按任意键关闭窗口。
-4. 在 Edge 地址栏输入 `edge://extensions/`，找到「粉笔精读 Lite」，点击「重新加载」按钮，然后刷新已打开的粉笔页面。
+2. 打开解压后的 `fenbi-ai-main` 文件夹，找到 `Setup.cmd`、`Setup-macos.command`、`Study.cs`、`Study-macos.swift` 和 `extension`。将这一层的全部文件和文件夹复制到原安装目录，提示重名时选择「替换目标中的文件」。
+3. 在**原安装目录**重新运行安装脚本：Windows 双击 `Setup.cmd`；macOS 双击 `Setup-macos.command`。看到 `Ready` 后关闭窗口。
+4. 在 Edge 地址栏输入 `edge://extensions/`（Chrome 输入 `chrome://extensions/`），找到「粉笔精读 Lite」，点击「重新加载」按钮，然后刷新已打开的粉笔页面。
 
-更新后，原目录里的 `Setup.cmd` 和 `extension` 应仍在同一层，不要多套一层 `fenbi-ai-main`。请保留 `notes`、`notes-backups` 和 `cache` 文件夹。使用原 Windows 账户和 Edge 配置文件更新，通常可以保留笔记、缓存、接口密钥和插件设置。
+更新后，原目录里的安装脚本和 `extension` 应仍在同一层，不要多套一层 `fenbi-ai-main`。请保留 `notes`、`notes-backups` 和 `cache` 文件夹。使用原系统账户和浏览器配置文件更新，通常可以保留笔记、缓存、接口密钥和插件设置。macOS 的接口配置保存在 `~/.local/share/FenbiStudyLite`。
 
 ## 使用
 
@@ -90,6 +100,6 @@ KaTeX 保留其[原始许可声明](extension/vendor/KaTeX-LICENSE.txt)。本协
 
 手动开始后每题独立请求，可能产生费用。会向选定的模型服务发送题干、选项、共用材料、相关配图、粉笔参考答案及文字解析。追问还会发送本题分析及近期对话。生成演示会发送演示提示词、本题分析、近期对话及已有演示数据。演示提示词保存在本机，请勿在其中填写密钥或个人信息。开启联网搜索时由服务商处理搜索。请选用可信服务，AI 分析仅供参考。
 
-接口地址、参数和密钥由 Windows 当前用户加密保存在 `%LOCALAPPDATA%\FenbiStudyLite`，接口名称、选择及并发等偏好保存在扩展本地存储。笔记在独立窗口中编辑，保存在 Lite 目录的 `notes/` 下。备份时单独复制整个 `notes/` 目录。笔记不随代码发布，也不会自动同步到其他版本。
+接口地址、参数和密钥：Windows 使用当前 Windows 用户 DPAPI 加密保存在 `%LOCALAPPDATA%\FenbiStudyLite`；macOS 使用 AES-GCM 加密保存在 `~/.local/share/FenbiStudyLite`，密钥文件仅当前系统账户可读写（权限 0600）。接口名称、选择及并发等偏好保存在扩展本地存储。笔记在独立窗口中编辑，保存在 Lite 目录的 `notes/` 下。备份时单独复制整个 `notes/` 目录。笔记不随代码发布，也不会自动同步到其他版本。
 
-分析缓存位于插件根目录的 `cache/`。标题、直达链接、模型名、分析、已发送的问答和演示数据使用当前 Windows 账户加密保存。不会单独缓存原题、原图、粉笔解析或未发送的草稿。回答中可能含原文引用或个人信息，同一 Windows 账户下共用此插件目录的人可查看缓存。公开版的 Git 忽略规则默认排除整个缓存目录。手动打包或分享插件时，请排除 `cache/`、`notes/`、`host.json` 和个人配置文件。
+分析缓存位于插件根目录的 `cache/`。标题、直达链接、模型名、分析、已发送的问答和演示数据使用当前系统账户加密保存（Windows 为 DPAPI，macOS 为 AES-GCM）。不会单独缓存原题、原图、粉笔解析或未发送的草稿。回答中可能含原文引用或个人信息，同一系统账户下共用此插件目录的人可查看缓存。公开版的 Git 忽略规则默认排除整个缓存目录。手动打包或分享插件时，请排除 `cache/`、`notes/`、`host.json` 和个人配置文件。

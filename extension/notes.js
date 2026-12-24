@@ -737,7 +737,7 @@ async function load(){
    for(const d of decks())if(d.tag&&!tagLayout.some(t=>t.name===d.tag))tagLayout.push({name:d.tag,index:tagLayout.length});
   }
   if(quick){document.body.classList.add('quick');editor(null)}else{$('library').hidden=false;render()}
- }catch(e){message(e.message+' 请检查 Setup.cmd 是否已运行，然后刷新。',true)}finally{loading=false;if(pending&&!quick)load()}
+ }catch(e){message(e.message+' 请检查安装脚本（Windows 用 Setup.cmd，macOS 用 Setup-macos.command）是否已运行，然后刷新。',true)}finally{loading=false;if(pending&&!quick)load()}
 }
 if(!quick){
  $('library').hidden=false;

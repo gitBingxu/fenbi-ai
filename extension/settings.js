@@ -179,7 +179,7 @@ async function setupModels(){
  async function send(action,profile,fields={}){
   const r=await chrome.runtime.sendMessage({action,profile,...fields});
   if(!r||r.error)throw studyTokens.error(r?.error||'本机助手未响应',r?.usage);
-  if(r.profile!==profile)throw Error('请先运行新版 Setup.cmd 更新本机助手。');
+  if(r.profile!==profile)throw Error('请先运行新版安装脚本（Windows 用 Setup.cmd，macOS 用 Setup-macos.command）更新本机助手。');
   return r;
  }
  async function show(id){
@@ -213,7 +213,7 @@ async function setupModels(){
   try{
    const fields=modelFields(),id=selected||crypto.randomUUID().replaceAll('-','');
    const r=await send('test',id,{...fields,web:web.checked});
-   if(r.tested!==true)throw Error('请运行新版 Setup.cmd 更新本机助手。');
+   if(r.tested!==true)throw Error('请运行新版安装脚本（Windows 用 Setup.cmd，macOS 用 Setup-macos.command）更新本机助手。');
    const search=web.checked?(r.searched?' · 已联网检索':' · 未检测到联网检索'):'';
    result.className='';studyTokens.show(result,`请求成功 · ${r.protocol} · ${elapsed()}${search}`,r.usage);
   }catch(e){result.className='bad';result.textContent=`测试失败 · ${elapsed()} · ${e.message}`}

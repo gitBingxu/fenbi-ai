@@ -41,7 +41,7 @@ async function cacheMessage(m,s){
  }
  const result=await chrome.runtime.sendNativeMessage('com.fenbi.study.lite',request);
  // Older helpers answer unknown actions with the model settings screen.
- if(!result||'profile' in result||'hasKey' in result)return {error:'请先运行 Setup.cmd 更新缓存助手。'};
+ if(!result||'profile' in result||'hasKey' in result)return {error:'请先运行安装脚本（Windows 用 Setup.cmd，macOS 用 Setup-macos.command）更新缓存助手。'};
  if(result?.ok&&action==='cacheRename'){
   await chrome.storage.local.set({cacheRenamed:crypto.randomUUID()});
  }else if(result?.ok&&action==='cacheRemoveAnswer'){
@@ -58,7 +58,7 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
   solutionSender(s.url)?['cacheList','cacheIndex','cacheRead','cacheWrite','cacheRemoveAnswer','cacheRename','cacheDelete']:[];
  if(!allowed.includes(m?.action))return;
  // A clear operation must wait for pending writes from all open tabs.
- pendingCache=pendingCache.then(()=>cacheMessage(m,s)).then(reply,()=>reply({error:'缓存助手未连接，请运行 Setup.cmd 后重试。'})).catch(()=>{});
+ pendingCache=pendingCache.then(()=>cacheMessage(m,s)).then(reply,()=>reply({error:'缓存助手未连接，请运行安装脚本（Windows 用 Setup.cmd，macOS 用 Setup-macos.command）后重试。'})).catch(()=>{});
  return true;
 });
 async function openLibrary(){
@@ -87,7 +87,7 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
   reply(modelOnly?{model:r.error?null:r.model||'',ready:!!(!r.error&&r.profile===message.profile&&r.model&&r.hasKey)}:r);
   port.disconnect();
  });
- port.onDisconnect.addListener(()=>{const err=chrome.runtime.lastError;if(!done)reply({error:'本机助手未连接。请运行 Setup.cmd，再重试。'})});
+ port.onDisconnect.addListener(()=>{const err=chrome.runtime.lastError;if(!done)reply({error:'本机助手未连接。请运行安装脚本（Windows 用 Setup.cmd，macOS 用 Setup-macos.command），再重试。'})});
  // Older helpers must not interpret a named profile as the default one.
  const named=message.profile&&message.profile!=='default';
  port.postMessage(named?{...message,action:'profile/'+message.action}:message);return true;
@@ -106,7 +106,7 @@ chrome.runtime.onConnect.addListener(client=>{
    if(signal.aborted)return;
    native=chrome.runtime.connectNative('com.fenbi.study.lite');
    native.onMessage.addListener(result=>{reply(result);native.disconnect()});
-   native.onDisconnect.addListener(()=>{void chrome.runtime.lastError;reply({error:'本机助手未连接。请运行 Setup.cmd，再重试。'})});
+   native.onDisconnect.addListener(()=>{void chrome.runtime.lastError;reply({error:'本机助手未连接。请运行安装脚本（Windows 用 Setup.cmd，macOS 用 Setup-macos.command），再重试。'})});
    const action=m.profile&&m.profile!=='default'?'profile/analyze':'analyze';
    native.postMessage({action,profile:m.profile,web:m.web===true,question:m.question,pictures});
   }catch(e){reply({error:e.message})}
@@ -247,7 +247,7 @@ chrome.runtime.onMessage.addListener((m,s,reply)=>{
  if(s.id!==chrome.runtime.id)return;
  const quick=s.url===chrome.runtime.getURL('notes.html?add=1');
  if((quick||s.url===chrome.runtime.getURL('notes.html'))&&(quick?['notesList','notesWrite']:['notesList','notesBatch','notesWrite','notesDelete']).includes(m?.action)){
-  chrome.runtime.sendNativeMessage('com.fenbi.study.lite',m).then(reply,()=>reply({error:'笔记助手未连接，请运行 Setup.cmd。'}));return true;
+  chrome.runtime.sendNativeMessage('com.fenbi.study.lite',m).then(reply,()=>reply({error:'笔记助手未连接，请运行安装脚本（Windows 用 Setup.cmd，macOS 用 Setup-macos.command）。'}));return true;
  }
  if(!solutionSender(s.url))return;
  if(m?.action==='studyPing'){reply({ok:true});return}

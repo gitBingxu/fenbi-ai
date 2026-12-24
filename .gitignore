@@ -3,8 +3,9 @@
 *.ini.*
 *.tmp
 .env*
-# Local build and Windows registration
+# Local build and registration
 /Study.exe
+/Study-macos
 /host.json
 *.pdb
 # Local screenshots
